@@ -59,6 +59,12 @@ built end-to-end by the skill.*
   the frame (a tan teddy on a tan wall) still segment poorly, and multi-subject
   scenes get the soft rule only. See [`reference/photo-guide.md`](reference/photo-guide.md).
 
+- **Photo pages with GPU models (optional, measured).** `tools/unlimited_svg.py` runs Baidu's
+  [Unlimited-SVG](https://huggingface.co/baidu/Unlimited-SVG) image-to-SVG model locally and
+  `tools/svg_to_coloring.py` turns its output (or any SVG) into a safe coloring page. How it compares
+  with `photolib` and with image editors asked for a coloring page, with numbers and sheets:
+  [`reference/unlimited-svg.md`](reference/unlimited-svg.md).
+
 ## Install
 
 ```bash
@@ -97,7 +103,9 @@ library.
 - `reference/shape-cookbook.md` — relative-proportion recipes for everyday objects
 - `reference/catalog.md` — every helper, indexed by interest (auto-generated)
 - `reference/model-tiers.md` — operating modes and escalation ladder by model capability
-- `tools/` — showcase renderer, catalog generator, font baker, photo evaluation, PII gate
+- `tools/` — showcase renderer, catalog generator, font baker, photo evaluation, PII gate, SVG-to-coloring
+  converter, Unlimited-SVG runner, page metrics
+- `reference/unlimited-svg.md` — Unlimited-SVG vs image editors vs `photolib` for photo pages (measured)
 - `tests/` — pytest suite (run `pytest -q -m "not slow"`; `-m slow` builds the example book)
 
 CI runs the PII gate, the fast tests, the photo-pipeline evaluation gate, and (on push)

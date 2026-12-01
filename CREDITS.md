@@ -60,3 +60,15 @@ Retriever Raseåd, CC BY-SA 4.0, via Wikimedia Commons" and "Teddy bear early
 1900s, Smithsonian Museum of Natural History, CC BY-SA 2.0, via Wikimedia
 Commons / Flickr". The traced showcase pages are derivatives of the dog photo
 and are shared under the same CC BY-SA 4.0 terms.
+
+## 2026-12 photo-to-coloring comparison (`examples/photo-comparison/`)
+Test inputs for `reference/unlimited-svg.md`: the two sample photos above plus three more Wikimedia Commons files
+(downscaled to 1600 px, re-encoded without metadata; not added to `assets/photos/`). The comparison sheets and the
+pages in that folder are derivatives of these photos, shared under CC BY-SA 4.0. Generated with Baidu's
+Unlimited-SVG (MIT) and Qwen-Image 2.1 (Apache-2.0).
+
+| Photo | Source | Author | License |
+|---|---|---|---|
+| cat | [File:Cat November 2010-1a.jpg](https://commons.wikimedia.org/wiki/File:Cat_November_2010-1a.jpg) | Alvesgaspar | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) |
+| tractor | [File:TractorK700.jpg](https://commons.wikimedia.org/wiki/File:TractorK700.jpg) | Игоревич | Public domain |
+| train | [File:JA1271 crossing the Otaki River.jpg](https://commons.wikimedia.org/wiki/File:JA1271_crossing_the_Otaki_River.jpg) | Karora | Public domain |
