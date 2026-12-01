@@ -1,5 +1,27 @@
 # Changelog
 
+## 2026-12 — Unlimited-SVG and image editors for photo pages (measured)
+
+A first look at Baidu's Unlimited-SVG (image → SVG, released 2026-12-01) and at instruction-following image editors
+for turning a photo into a coloring page, next to `lib/photolib.py`. Five open-licensed photos, one AMD R9700.
+Write-up with numbers: [`reference/unlimited-svg.md`](reference/unlimited-svg.md); sheets in
+`examples/photo-comparison/`.
+
+- **`tools/svg_to_coloring.py`** (new, stdlib only): makes any model-made SVG safe to open (allow-list of drawing
+  elements; no script, foreignObject, image, event handlers, external links or entities) and turns it into a
+  coloring page. Line art (an editor's page) is kept as it is; an illustration (Unlimited-SVG on a photo) loses its
+  see-through shading layers and short texture marks (fur, grass, hatching), keeps small dark shapes (eyes, nose)
+  solid and gets ~3 pt outlines everywhere else. `tests/test_svg_to_coloring.py`.
+- **`tools/unlimited_svg.py`** (new, optional GPU tool, `requirements-unlimited-svg.txt`): runs Unlimited-SVG on
+  local pictures and pipes the result through `svg_to_coloring`. Adds to Baidu's example a sync-free MoE decode path
+  (~1.5x faster on ROCm, same results), sampling plus a loop guard (greedy decoding loops on photos *and* line art),
+  and a NUMA-balancing opt-out that stops minutes-long GPU queue evictions on multi-socket Linux hosts.
+- **`tools/page_metrics.py`** (new): printability numbers for a finished page (colorable regions, slivers, specks,
+  gray share), used for the comparison.
+- Finding in short: an image editor told to make a coloring page beats tracing; Unlimited-SVG then turns the
+  editor's PNG into a clean vector page in a few minutes. Unlimited-SVG straight from a photo gives a rich
+  illustrated page, more detailed than most young children want.
+
 ## 2026-09-24 — photo mode on real photos
 
 The photo pipeline was scored on synthetic fixtures only; on real photos a golden

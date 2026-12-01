@@ -1,0 +1,15 @@
+# Optional: only for tools/unlimited_svg.py (Baidu's Unlimited-SVG on a local GPU). Not needed for the skill itself.
+# 1. Install torch + torchvision for YOUR card first, e.g.
+#      NVIDIA: pip install torch==2.6.0 torchvision==0.21.0               (Baidu's card)
+#      AMD:    pip install --index-url https://download.pytorch.org/whl/rocm7.2 torch==2.13.0 torchvision==0.28.0
+#    (the AMD line is what the measurements in reference/unlimited-svg.md used, on a Radeon AI PRO R9700)
+# 2. Then the rest, at the versions Baidu pins (the model's own code needs this old Transformers):
+transformers==4.46.3
+tokenizers==0.20.3
+huggingface_hub==0.36.0
+safetensors==0.8.0
+einops==0.8.2
+addict==2.4.0
+easydict==1.14
+accelerate>=1.0,<2
+pillow

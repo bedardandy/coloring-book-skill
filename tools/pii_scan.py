@@ -68,6 +68,11 @@ _VERSION_LOOKALIKE = re.compile(
     r"[A-Za-z][A-Za-z0-9_.-]+\s+[=v]?\s*\d+(?:\.\d+){1,3}\b")
 
 
+# SVG geometry: path data and point lists are runs of numbers that the phone/IP patterns misread. Only the values
+# of these attributes are blanked before matching; the rest of the line is still scanned.
+_SVG_GEOMETRY = re.compile(r'\b(d|points|viewBox)="[-+0-9.,\seEMmLlHhVvCcSsQqTtAaZz]*"')
+
+
 def tracked_files():
     out = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True,
                          text=True, check=True).stdout.splitlines()
@@ -96,6 +101,7 @@ def scan_text(files):
         try:
             with open(path, encoding="utf-8", errors="strict") as fh:
                 for i, line in enumerate(fh, 1):
+                    line = _SVG_GEOMETRY.sub(r'\1=""', line)
                     if allowlisted(line) or _VERSION_LOOKALIKE.search(line):
                         continue
                     for kind, pat in PII_PATTERNS.items():
